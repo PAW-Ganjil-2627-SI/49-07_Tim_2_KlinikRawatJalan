@@ -1,0 +1,10 @@
+$kind: collection
+name: Klinik Laravel API (Tahap 1)
+description: Koleksi pengujian REST API Tahap 1 (API Tanpa Login) untuk resource /api/dokter
+variables:
+  - key: base_url
+    value: 'http://klinik-laravel.test'
+  - key: dokter_id
+    value: '2'
+  - key: created_dokter_id
+    value: '2'

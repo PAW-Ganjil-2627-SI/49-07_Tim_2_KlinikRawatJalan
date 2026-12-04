@@ -1,0 +1,18 @@
+$kind: http-request
+name: 4. PUT - Ubah Data Dokter
+method: PUT
+url: '{{base_url}}/api/dokter/{{created_dokter_id}}'
+order: 4000
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nama": "dr. Budi Santoso, Sp.B (Updated)",
+      "spesialisasi": "Bedah Umum",
+      "no_sip": "999/DPMPTSP/2026-REV"
+    }
