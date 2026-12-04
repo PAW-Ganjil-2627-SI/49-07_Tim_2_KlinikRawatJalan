@@ -1,0 +1,191 @@
+{
+  "info": {
+    "name": "Klinik Laravel - REST API (Tahap 1)",
+    "description": "Koleksi Postman untuk pengujian Tugas Implementasi dan Pengujian REST API (Tahap 1: API Tanpa Login) pada endpoint /api/dokter.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://klinik-laravel.test",
+      "type": "string"
+    },
+    {
+      "key": "dokter_id",
+      "value": "2",
+      "type": "string"
+    },
+    {
+      "key": "created_dokter_id",
+      "value": "2",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET - Menampilkan Semua Data Dokter",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/dokter",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "dokter"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. GET by ID - Menampilkan Detail Satu Dokter",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/dokter/{{dokter_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "dokter",
+            "{{dokter_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. POST - Menambah Data Dokter Baru",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json && json.data && json.data.id) {",
+              "    pm.collectionVariables.set('created_dokter_id', json.data.id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nama\": \"dr. Budi Santoso, Sp.B\",\n    \"spesialisasi\": \"Bedah\",\n    \"no_sip\": \"999/DPMPTSP/2026\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/dokter",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "dokter"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. PUT - Mengubah Data Dokter",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nama\": \"dr. Budi Santoso, Sp.B (Updated)\",\n    \"spesialisasi\": \"Bedah Umum\",\n    \"no_sip\": \"999/DPMPTSP/2026-REV\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/api/dokter/{{created_dokter_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "dokter",
+            "{{created_dokter_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. DELETE - Menghapus Data Dokter",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/dokter/{{created_dokter_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "dokter",
+            "{{created_dokter_id}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

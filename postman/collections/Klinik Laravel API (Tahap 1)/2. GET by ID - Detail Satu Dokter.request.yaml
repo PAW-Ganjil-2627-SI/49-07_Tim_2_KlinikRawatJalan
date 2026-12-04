@@ -1,0 +1,8 @@
+$kind: http-request
+name: 2. GET by ID - Detail Satu Dokter
+method: GET
+url: '{{base_url}}/api/dokter/{{dokter_id}}'
+order: 2000
+headers:
+  - key: Accept
+    value: application/json
