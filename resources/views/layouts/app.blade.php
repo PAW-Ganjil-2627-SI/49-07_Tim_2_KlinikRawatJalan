@@ -2,41 +2,53 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>@yield('judul') - Klinik Sehat Selalu</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <title>@yield('title')</title>
+  <link rel="stylesheet" href="{{ asset('style.css') }}">
 </head>
 <body>
-
-  <nav class="navbar navbar-dark bg-success px-4">
-    <span class="navbar-brand mb-0 h1">Klinik Sehat Selalu</span>
-    @auth
-      <div class="d-flex align-items-center">
-        <a href="{{ route('obat.index') }}" class="btn btn-light btn-sm me-2">Katalog Obat</a>
-        <a href="{{ route('obat.create') }}" class="btn btn-outline-light btn-sm me-3">Tambah Obat</a>
-        {{-- nama dan role user yang sedang login --}}
-        <span class="text-white me-2">{{ Auth::user()->name }}</span>
-        <span class="badge bg-light text-success me-3">{{ ucfirst(Auth::user()->role) }}</span>
-        <form method="POST" action="{{ route('logout') }}">
+  <header>
+    <h1>Klinik Sehat Bersama</h1>
+    <nav>
+      @auth
+        <a href="{{ route('dokter.index') }}">Beranda</a>
+        <a href="{{ route('dokter.create') }}">Tambah Dokter</a>
+        <span style="margin-left:15px">
+          {{ auth()->user()->name }} ({{ ucfirst(auth()->user()->role) }})
+        </span>
+        <form action="{{ route('logout') }}" method="POST" style="display:inline">
           @csrf
-          <button type="submit" class="btn btn-danger btn-sm">Logout</button>
+          <button type="submit" style="margin-left:10px;cursor:pointer">Logout</button>
         </form>
-      </div>
-    @endauth
-  </nav>
+      @else
+        <a href="{{ route('login') }}">Login</a>
+      @endauth
+    </nav>
+  </header>
 
-  <div class="container my-4">
+  <main>
     @if (session('success'))
-      <div class="alert alert-success">{{ session('success') }}</div>
+      <p style="color:#266535;font-weight:bold">{{ session('success') }}</p>
+    @endif
+    @if ($errors->any())
+      <ul style="color:#b00020">
+        @foreach ($errors->all() as $e)
+          <li>{{ $e }}</li>
+        @endforeach
+      </ul>
     @endif
 
-    @yield('isi')
-  </div>
+    @yield('content')
+  </main>
 
-  <footer class="text-center text-muted py-3">
-    <p class="mb-0">Aurelia Vrigina Jangkobus - 102022500113 - [Kelas] - [Nama Kelompok]</p>
-    <p class="mb-0">Modul Katalog Farmasi</p>
+  <footer>
+    <h3>Identitas Pengerjaan Tugas</h3>
+    <p>
+      Nama: Nebi Rayyan Ziyad<br>
+      NIM: 102022500037<br>
+      Kelas: SI-49-07<br>
+      Kelompok: 2<br>
+      Modul: Modul Dokter &amp; Medis - Individu B
+    </p>
   </footer>
-
 </body>
 </html>

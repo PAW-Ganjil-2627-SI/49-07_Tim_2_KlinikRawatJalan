@@ -1,0 +1,8 @@
+$kind: http-request
+name: 1. GET - Semua Data Dokter
+method: GET
+url: '{{base_url}}/api/dokter'
+order: 1000
+headers:
+  - key: Accept
+    value: application/json

@@ -1,0 +1,26 @@
+$kind: http-request
+name: 3. POST - Tambah Data Dokter Baru
+method: POST
+url: '{{base_url}}/api/dokter'
+order: 3000
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nama": "dr. Budi Santoso, Sp.B",
+      "spesialisasi": "Bedah",
+      "no_sip": "999/DPMPTSP/2026"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const json = pm.response.json();
+      if (json && json.data && json.data.id) {
+          pm.collectionVariables.set('created_dokter_id', String(json.data.id));
+      }

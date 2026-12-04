@@ -7,36 +7,38 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    // tampilkan halaman login
     public function showLogin()
     {
         return view('auth.login');
     }
 
-    // proses login
     public function login(Request $request)
     {
-        $kredensial = $request->validate([
-            'email'    => 'required|email',
-            'password' => 'required',
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => ['required'],
         ]);
 
-        // Auth::attempt cek email + password (password dicocokkan dengan hash di database)
-        if (Auth::attempt($kredensial)) {
+        $user = \App\Models\User::where('email', $request->email)->first();
+
+        if ($user && md5($request->password) === $user->password) {
+            Auth::login($user);
             $request->session()->regenerate();
-            return redirect()->intended(route('obat.index'));
+
+            return redirect()->intended('/pasien');
         }
 
-        return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
+        return back()->withErrors([
+            'email' => 'Email atau password salah.',
+        ]);
     }
 
-    // proses logout
     public function logout(Request $request)
     {
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect('/login');
     }
 }
