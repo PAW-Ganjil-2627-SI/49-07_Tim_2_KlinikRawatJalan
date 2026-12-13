@@ -1,8 +1,11 @@
-@extends('layouts.app')
+@extends('layouts.klinik')
 @section('title', 'Detail Dokter')
 @section('content')
-<a href="{{ route('dokter.index') }}">&larr; Kembali ke Daftar Dokter</a>
-<h2>{{ $dokter->nama }}</h2>
-<p>Spesialisasi: {{ $dokter->spesialisasi }}</p>
-<p>No. SIP: {{ $dokter->no_sip }}</p>
+<div class="page-heading"><div><h2>Detail Dokter</h2><p>Informasi lengkap dokter yang terdaftar.</p></div><a href="{{ route('dokter.index') }}" class="btn btn-secondary">Kembali</a></div>
+<div class="panel">
+    <h3>{{ $dokter->nama }}</h3>
+    <p><strong>Spesialisasi:</strong> {{ $dokter->spesialisasi }}</p>
+    <p><strong>No. SIP:</strong> {{ $dokter->no_sip }}</p>
+    <a class="btn btn-warning" href="{{ route('dokter.edit', $dokter) }}">Edit Data</a>
+</div>
 @endsection

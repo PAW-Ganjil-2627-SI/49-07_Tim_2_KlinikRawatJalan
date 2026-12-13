@@ -1,4 +1,4 @@
-@extends('pasien.layout')
+@extends('layouts.klinik')
 @section('title', 'Tambah Pasien')
 @section('content')
 <div class="panel"><h2>Tambah Data Pasien</h2>

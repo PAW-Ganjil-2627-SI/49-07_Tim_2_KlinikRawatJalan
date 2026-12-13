@@ -1,54 +1,36 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <title>@yield('title')</title>
-  <link rel="stylesheet" href="{{ asset('style.css') }}">
-</head>
-<body>
-  <header>
-    <h1>Klinik Sehat Bersama</h1>
-    <nav>
-      @auth
-        <a href="{{ route('dokter.index') }}">Beranda</a>
-        <a href="{{ route('dokter.create') }}">Tambah Dokter</a>
-        <span style="margin-left:15px">
-          {{ auth()->user()->name }} ({{ ucfirst(auth()->user()->role) }})
-        </span>
-        <form action="{{ route('logout') }}" method="POST" style="display:inline">
-          @csrf
-          <button type="submit" style="margin-left:10px;cursor:pointer">Logout</button>
-        </form>
-      @else
-        <a href="{{ route('login') }}">Login</a>
-      @endauth
-    </nav>
-  </header>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
 
-  <main>
-    @if (session('success'))
-      <p style="color:#266535;font-weight:bold">{{ session('success') }}</p>
-    @endif
-    @if ($errors->any())
-      <ul style="color:#b00020">
-        @foreach ($errors->all() as $e)
-          <li>{{ $e }}</li>
-        @endforeach
-      </ul>
-    @endif
+        <title>{{ config('app.name', 'Laravel') }}</title>
 
-    @yield('content')
-  </main>
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
-  <footer>
-    <h3>Identitas Pengerjaan Tugas</h3>
-    <p>
-      Nama: Nebi Rayyan Ziyad<br>
-      NIM: 102022500037<br>
-      Kelas: SI-49-07<br>
-      Kelompok: 2<br>
-      Modul: Modul Dokter &amp; Medis - Individu B
-    </p>
-  </footer>
-</body>
+        <!-- Scripts -->
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    </head>
+    <body class="font-sans antialiased">
+        <div class="min-h-screen bg-gray-100">
+            @include('layouts.navigation')
+
+            <!-- Page Heading -->
+            @isset($header)
+                <header class="bg-white shadow">
+                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                        {{ $header }}
+                    </div>
+                </header>
+            @endisset
+
+            <!-- Page Content -->
+            <main>
+                {{ $slot }}
+            </main>
+        </div>
+    </body>
 </html>

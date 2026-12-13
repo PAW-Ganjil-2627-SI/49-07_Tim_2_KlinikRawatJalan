@@ -8,7 +8,6 @@ class Pasien extends Model
 {
     protected $table = 'pasien';
 
-    public $timestamps = false;
 
     protected $fillable = [
         'rm', 'nama', 'tgl_lahir', 'domisili', 'kontak_nama', 'kontak_telp'
@@ -18,5 +17,4 @@ class Pasien extends Model
         'tgl_lahir' => 'date',
     ];
 
-    protected $guarded = [];
 }

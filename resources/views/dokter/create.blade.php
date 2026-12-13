@@ -1,14 +1,9 @@
-@extends('layouts.app')
+@extends('layouts.klinik')
 @section('title', 'Tambah Dokter')
 @section('content')
-<a href="{{ route('dokter.index') }}">&larr; Kembali ke Beranda</a>
-<h2>Tambah Dokter</h2>
-
-<form action="{{ route('dokter.store') }}" method="POST">
-  @csrf
-  <p>Nama: <input type="text" name="nama" value="{{ old('nama') }}" required></p>
-  <p>Spesialisasi: <input type="text" name="spesialisasi" value="{{ old('spesialisasi') }}" required></p>
-  <p>No. SIP: <input type="text" name="no_sip" value="{{ old('no_sip') }}" required></p>
-  <button type="submit" class="tombol" style="border:0;cursor:pointer">Simpan</button>
+<div class="page-heading"><div><h2>Tambah Dokter</h2><p>Masukkan informasi dokter yang akan didaftarkan.</p></div></div>
+<form class="form-card" action="{{ route('dokter.store') }}" method="POST">
+    @csrf
+    @include('dokter._form')
 </form>
 @endsection

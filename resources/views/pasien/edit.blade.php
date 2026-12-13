@@ -1,11 +1,9 @@
-@extends('pasien.layout')
+@extends('layouts.klinik')
 @section('title', 'Edit Pasien')
 @section('content')
 <div class="panel"><h2>Edit Data Pasien</h2>
-<form method="POST" action="{{ route('pasien.update', $pasien->id) }}">
-   @csrf
-   @method('PUT')
-   </form>
+<form method="POST" action="{{ route('pasien.update', $pasien) }}">
+    @csrf @method('PUT')
 <div class="field">
     <label for="rm">Nomor Rekam Medis</label>
     <input id="rm" name="rm" maxlength="20" required value="{{ old('rm', $pasien->rm ?? '') }}" placeholder="RM-0004">
