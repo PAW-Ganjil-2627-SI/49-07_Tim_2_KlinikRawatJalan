@@ -49,4 +49,6 @@ class DokterController extends Controller
         $dokter->delete();
         return response()->noContent();
     }
+
+    
 }

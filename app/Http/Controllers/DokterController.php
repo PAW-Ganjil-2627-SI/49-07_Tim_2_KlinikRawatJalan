@@ -60,4 +60,14 @@ class DokterController extends Controller
         $dokter->delete();
         return redirect()->route('dokter.index')->with('success', 'Data berhasil dihapus');
     }
+
+    // DokterController@index(Request $request)
+    public function index(Request $request) {
+    $ruangans = Ruangan::all();
+    $query = Dokter::With('Ruangan');
+    if ($request->filled('ruangan_id')) $query->where('ruangan_id', $request->ruangan_id);
+    $dokters = $query->get();
+    return view('dokter'.'index', compact('dokters', 'ruangans'));
+    }
+
 }
