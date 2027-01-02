@@ -26,4 +26,9 @@
     @endforelse
     </tbody>
 </table></div>
+<ul>
+    @foreach($ringkasan as $r)
+        <li>{{ $r->nama }}: {{ $r->obats_count }} obats</li>
+    @endforeach
+</ul>
 @endsection

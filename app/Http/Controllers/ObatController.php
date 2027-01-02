@@ -17,14 +17,16 @@ class ObatController extends Controller
             'pabrikan'  => 'required|string|max:100',
             'harga'     => 'required|integer|min:0',
             'stok'      => 'required|integer|min:0',
+            'nama_poli' => 'required'|string|max:100',
         ];
     }
 
     
     public function index()
     {
-        $daftarObat = Obat::latest()->get();
-        return view('obat.index', compact('daftarObat'));
+        $daftarObat = Obat::latest('user')->get();
+        $ringkasan = User::withCount('Obat')->get();
+        return view('obat.index', compact('daftarObat','ringkasan'));
     }
 
     

@@ -18,4 +18,7 @@ class Obat extends Model
         'harga',
         'stok',
     ];
+{
+    return $this->hasMany(Obat::class, 'user_id');
+}
 }
