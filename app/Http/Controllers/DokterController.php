@@ -19,7 +19,8 @@ class DokterController extends Controller
     // READ (daftar)
     public function index()
     {
-        return view('dokter.index', ['dokters' => Dokter::all()]);
+        $dokters = Dokter::with('ruangan')->orderByRaw('ruangan_id IS NULL DESC')->latest()->get();
+        return view('dokter.index', compact('dokters'));
     }
 
     // CREATE (form)

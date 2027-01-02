@@ -1,6 +1,8 @@
 @extends('layouts.klinik')
 @section('title', 'Direktori Dokter')
 @section('content')
+<th>Ruangan</th>
+<tb>{{ $dokter->ruangan->nama_ruangan ?? 'Belum ditentukan'}}</tb>
 <div class="page-heading">
     <div><h2>Daftar Dokter</h2><p>Informasi dokter dan spesialisasi yang tersedia di klinik.</p></div>
     <a class="btn btn-success" href="{{ route('dokter.create') }}">+ Tambah Dokter</a>
