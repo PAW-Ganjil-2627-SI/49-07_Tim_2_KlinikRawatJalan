@@ -60,4 +60,10 @@ class DokterController extends Controller
         $dokter->delete();
         return redirect()->route('dokter.index')->with('success', 'Data berhasil dihapus');
     }
+    
+        public function index(){
+            $dokter = Dokter:with('Ruangan')->orderByRaw('ruangan_id IS NULL DESC')->latest()->get();
+            return view('dokter.index', compact('dokter'));
+        }
+    
 }
